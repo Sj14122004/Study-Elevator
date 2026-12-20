@@ -192,3 +192,29 @@ Every error returns JSON with a `message`. Validation errors also return an `err
 - [Zod documentation](https://zod.dev/)
 - [MDN Web Docs: Fetch API](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API)
 - [MDN Web Docs: HTTP response status codes](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status)
+
+## Challenges and Solutions
+
+**1. Deciding where search and filtering should run**
+I first filtered students in the browser, which was quick to build but meant sending every record to the client. That would not scale to a large school. I moved search and filtering to the server: `GET /api/students` now accepts `search`, `studentClass` and `stream`, and MongoDB returns only the matching students.
+
+**2. Too many requests while typing**
+Once search ran on the server, every keystroke sent a new request. I added a small `useDebouncedValue` hook so the search waits 300 ms after the user stops typing before calling the API.
+
+**3. Old search results replacing new ones**
+When typing fast, an older, slower response could arrive after a newer one and show the wrong list. In the data-loading effect, each request is marked as stale when a newer one starts, and stale responses are ignored.
+
+**4. Unsafe characters in the search box**
+Search uses a case-insensitive MongoDB regular expression, so input such as `.*` or `(` could match everything or cause errors. I escape special characters before building the query, so the search text is always treated as plain text.
+
+**5. Validating query parameters in Express 5**
+In Express 5, `request.query` is read-only, so the cleaned values from validation could not be written back to it. I store the validated filters on `request.filters` instead and use them in the controller.
+
+**6. Keeping validation consistent**
+The form checks input in the browser for instant feedback, and the server checks it again with Zod, because the API can be called directly. The server returns errors per field, and the form shows each one under the matching input.
+
+**7. Keeping the list correct after changes**
+With filters active, a newly added or edited student might no longer match the current view. After every add, edit or delete, the list reloads from the server with the current filters, so it always shows the right students.
+
+**8. Protecting database credentials**
+The MongoDB connection string lives only in `server/.env`, which is listed in `.gitignore`. The repository includes `.env.example` files with placeholder values so others can set up the project without seeing real credentials.
