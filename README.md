@@ -27,6 +27,7 @@ Study elevator/
 │   │   ├── App.jsx
 │   │   └── main.jsx
 │   └── .env.example
+├── docs/screenshots/               Screenshots used in this README
 ├── server/                         Express backend
 │   ├── src/
 │   │   ├── config/                 Database connection
@@ -178,6 +179,28 @@ Every error returns JSON with a `message`. Validation errors also return an `err
 - Search by name and filter by class or stream, handled by the server
 - Form errors shown under each field, checked both in the browser and on the server
 - Responsive layout for mobile, tablet and desktop
+
+## Screenshots
+
+### Desktop
+
+![Dashboard on desktop](docs/screenshots/desktop.png)
+
+### Search and filters
+
+Searching for "a" in Class XII returns only the matching students.
+
+![Search and filters in use](docs/screenshots/search-and-filter.png)
+
+### Form validation
+
+Each field shows its own error message when the input is invalid.
+
+![Form validation errors](docs/screenshots/validation.png)
+
+### Mobile
+
+<img src="docs/screenshots/mobile.png" alt="Dashboard on mobile" width="320">
 
 ## Documentation and Resources
 
