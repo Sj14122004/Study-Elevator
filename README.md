@@ -16,7 +16,7 @@ A responsive web app where students can add and manage their academic details an
 ## Project Structure
 
 ```
-Study elevator/
+Study-Elevator/
 ├── client/                         React frontend
 │   ├── src/
 │   │   ├── components/             Form, search and filters, student list and cards
@@ -51,12 +51,16 @@ Study elevator/
 
 ## Setup
 
-### 1. Clone the repository
+### 1. Get the code
+
+Clone the repository:
 
 ```bash
-git clone <repository-url>
-cd "Study elevator"
+git clone https://github.com/Sj14122004/Study-Elevator.git
+cd Study-Elevator
 ```
+
+Or unzip `Study-Elevator.zip` and open the `Study-Elevator` folder.
 
 ### 2. Backend
 
@@ -66,17 +70,26 @@ npm install
 cp .env.example .env
 ```
 
-Open `server/.env` and set `MONGODB_URI` to your MongoDB connection string. Then start the server:
+On Windows Command Prompt, use `copy .env.example .env` instead of `cp`.
+
+Open `server/.env` and set `MONGODB_URI` to your MongoDB connection string:
+
+| Database | Example value |
+|---|---|
+| Local MongoDB | `mongodb://127.0.0.1:27017/career-dashboard` |
+| MongoDB Atlas | `mongodb+srv://<username>:<password>@<cluster-url>/career-dashboard` |
+
+Then start the server:
 
 ```bash
 npm run dev
 ```
 
-The API runs at `http://localhost:5000`. Check it at `http://localhost:5000/api/health`.
+You should see `Connected to MongoDB` and `Server running on http://localhost:5000`. Check it at `http://localhost:5000/api/health`, which returns `{"status":"ok"}`.
 
 ### 3. Frontend
 
-Open a second terminal:
+Open a second terminal in the project folder:
 
 ```bash
 cd client
@@ -85,7 +98,16 @@ cp .env.example .env
 npm run dev
 ```
 
-The app runs at `http://localhost:5173`.
+Open `http://localhost:5173` in your browser. The database starts empty, so add a student using the form.
+
+### 4. Production build (optional)
+
+```bash
+cd client
+npm run build
+```
+
+The built files are created in `client/dist`. Start the backend without auto-reload using `npm start` in the `server` folder.
 
 ## Environment Variables
 
