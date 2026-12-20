@@ -84,7 +84,7 @@ function App() {
         <div className="mx-auto max-w-7xl px-4 py-5 sm:px-6">
           <h1 className="text-xl font-bold sm:text-2xl">Student Career Exploration Dashboard</h1>
           <p className="mt-1 text-sm text-slate-500">
-            Add students, track their streams and explore their career interests.
+            Add students, track their streams and explore theirs career interests.
           </p>
         </div>
       </header>
