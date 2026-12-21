@@ -19,7 +19,7 @@ function getInitialValues(studentToEdit) {
   return {
     name: studentToEdit.name,
     studentClass: studentToEdit.studentClass,
-    stream: studentToEdit.stream,
+    stream: studentToEdit.stream,     
     interests: studentToEdit.interests,
   }
 }
